@@ -3,10 +3,10 @@
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { Leaf, Palette, Package } from "lucide-react"
+import Image from "next/image"
 
 const products = [
   {
-    emoji: "🥦",
     name: "Брокколи IQF",
     badge: "Собственное выращивание",
     badgeIcon: Leaf,
@@ -17,11 +17,9 @@ const products = [
       { label: "Сезон", value: "Июль — Октябрь" },
       { label: "Происхождение", value: "Собственные поля" },
     ],
-    imageComment: "PHOTO: frozen broccoli florets",
-    gradient: "from-[#90EE90]/30 via-[#228B22]/20 to-[#006400]/10",
+    image: "/images/frozen-broccoli.jpg",
   },
   {
-    emoji: "🫑",
     name: "Перец кубик IQF",
     badge: "3 цвета в ассортименте",
     badgeIcon: Palette,
@@ -32,11 +30,9 @@ const products = [
       { label: "Сезон", value: "Август — Октябрь" },
       { label: "Цвета", value: "Красный · Жёлтый · Зелёный" },
     ],
-    imageComment: "PHOTO: frozen pepper cubes",
-    gradient: "from-[#FFD700]/30 via-[#FF6347]/20 to-[#228B22]/10",
+    image: "/images/pepper-cubes.jpg",
   },
   {
-    emoji: "🍓",
     name: "Малина IQF",
     badge: "Давальческое сырьё",
     badgeIcon: Package,
@@ -47,8 +43,7 @@ const products = [
       { label: "Сезон", value: "Июль — Август" },
       { label: "Источник", value: "Казахстан + давальч." },
     ],
-    imageComment: "PHOTO: frozen raspberries",
-    gradient: "from-[#DC143C]/30 via-[#FF69B4]/20 to-[#8B0000]/10",
+    image: "/images/frozen-raspberries.jpg",
   },
 ]
 
@@ -86,11 +81,13 @@ export function Products() {
             >
               <div className="grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr]">
                 {/* Image */}
-                <div
-                  className={`aspect-square md:aspect-auto bg-gradient-to-br ${product.gradient} relative flex items-center justify-center`}
-                >
-                  {/* {product.imageComment} */}
-                  <span className="text-8xl">{product.emoji}</span>
+                <div className="aspect-square md:aspect-auto relative min-h-[280px]">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
 
                 {/* Content */}

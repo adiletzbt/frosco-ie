@@ -2,44 +2,39 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { Search, Leaf, Snowflake, Package, Warehouse, Truck, Camera } from "lucide-react"
+import { Search } from "lucide-react"
+import Image from "next/image"
 
 const galleryItems = [
   {
-    comment: "PHOTO: broccoli field aerial",
-    icon: Leaf,
+    image: "/images/fresh-broccoli.jpg",
+    alt: "Fresh broccoli from FROSCO fields",
     aspectClass: "aspect-[4/5]",
-    gradient: "from-[#90EE90]/40 via-[#228B22]/30 to-[#006400]/20",
   },
   {
-    comment: "PHOTO: IQF tunnel interior",
-    icon: Snowflake,
-    aspectClass: "aspect-square",
-    gradient: "from-[#87CEEB]/40 via-[#6EC6EA]/30 to-[#4169E1]/20",
+    image: "/images/greenhouse-seedlings.jpg",
+    alt: "Seedlings in FROSCO greenhouse",
+    aspectClass: "aspect-[16/9]",
   },
   {
-    comment: "PHOTO: packed product bags",
-    icon: Package,
+    image: "/images/pepper-field.jpg",
+    alt: "Red pepper in field",
     aspectClass: "aspect-[3/4]",
-    gradient: "from-[#DEB887]/40 via-[#D2B48C]/30 to-[#8B7355]/20",
   },
   {
-    comment: "PHOTO: cold storage warehouse",
-    icon: Warehouse,
-    aspectClass: "aspect-[4/3]",
-    gradient: "from-[#B0C4DE]/40 via-[#778899]/30 to-[#4682B4]/20",
+    image: "/images/tractor-sprayer.jpg",
+    alt: "Agricultural equipment at FROSCO",
+    aspectClass: "aspect-[16/9]",
   },
   {
-    comment: "PHOTO: harvesting process",
-    icon: Truck,
-    aspectClass: "aspect-square",
-    gradient: "from-[#F0E68C]/40 via-[#DAA520]/30 to-[#B8860B]/20",
-  },
-  {
-    comment: "PHOTO: finished product close-up",
-    icon: Camera,
+    image: "/images/pepper-strips.jpg",
+    alt: "IQF frozen pepper strips",
     aspectClass: "aspect-[3/4]",
-    gradient: "from-[#98FB98]/40 via-[#8DC63F]/30 to-[#228B22]/20",
+  },
+  {
+    image: "/images/raspberry-granules.webp",
+    alt: "IQF raspberry granules",
+    aspectClass: "aspect-square",
   },
 ]
 
@@ -76,12 +71,14 @@ export function Gallery() {
               className="mb-4 lg:mb-6 break-inside-avoid"
             >
               <div
-                className={`${item.aspectClass} bg-gradient-to-br ${item.gradient} rounded-2xl overflow-hidden relative group cursor-pointer shadow-sm hover:shadow-lg transition-all`}
+                className={`${item.aspectClass} rounded-2xl overflow-hidden relative group cursor-pointer shadow-sm hover:shadow-lg transition-all`}
               >
-                {/* {item.comment} */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <item.icon className="w-16 h-16 text-[#1A5C2A]/20" />
-                </div>
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  className="object-cover"
+                />
 
                 {/* Hover Overlay */}
                 <div className="absolute inset-0 bg-[#1A5C2A]/0 group-hover:bg-[#1A5C2A]/40 transition-colors flex items-center justify-center">

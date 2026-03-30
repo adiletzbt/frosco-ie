@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import { Leaf, Zap, Building2, Recycle, MapPin } from "lucide-react"
+import Image from "next/image"
 
 const features = [
   {
@@ -42,11 +43,13 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="relative"
           >
-            <div className="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-[#EFF7EF] via-[#D4ECD4] to-[#8DC63F]/40">
-              {/* PHOTO: production facility exterior or fields */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Building2 className="w-32 h-32 text-[#2E7D3A]/30" />
-              </div>
+            <div className="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-[#EFF7EF] via-[#D4ECD4] to-[#8DC63F]/40 relative">
+              <Image
+                src="/images/greenhouse-workers.jpg"
+                alt="FROSCO greenhouse operations"
+                fill
+                className="object-cover"
+              />
             </div>
 
             {/* Floating badge */}
