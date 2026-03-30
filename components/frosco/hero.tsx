@@ -94,10 +94,10 @@ export function Hero() {
           >
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-gradient-to-br from-[#EFF7EF] via-[#D4ECD4] to-[#8DC63F]/30">
               <Image
-                src="/images/aerial-farm.jpg"
-                alt="FROSCO production fields aerial view"
+                src="/images/tractor-sprayer.jpg"
+                alt="FROSCO factory and agricultural equipment"
                 fill
-                className="object-cover"
+                className="object-cover object-right"
                 priority
               />
 
