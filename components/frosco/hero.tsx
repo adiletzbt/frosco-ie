@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Leaf, Snowflake, CheckCircle } from "lucide-react"
 
 const stats = [
-  { value: "−35°C", label: "Шоковая заморозка" },
+  { value: "−25°C", label: "Шоковая заморозка" },
   { value: "95%", label: "Сохранение витаминов" },
   { value: "18 мес", label: "Срок хранения" },
 ]
