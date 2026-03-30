@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* FROSCO Brand Colors */
+  --dark-green: #1A5C2A;
+  --mid-green: #2E7D3A;
+  --lime: #8DC63F;
+  --sky: #6EC6EA;
+  --bg: #FFFFFF;
+  --bg-soft: #F4F9F4;
+  --bg-mint: #EFF7EF;
+  --text-color: #1C2B1C;
+  --muted-color: #5A7A5A;
+  
+  /* Semantic tokens */
+  --background: #FFFFFF;
+  --foreground: #1C2B1C;
+  --card: #FFFFFF;
+  --card-foreground: #1C2B1C;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C2B1C;
+  --primary: #1A5C2A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F9F4;
+  --secondary-foreground: #1A5C2A;
+  --muted: #F4F9F4;
+  --muted-foreground: #5A7A5A;
+  --accent: #8DC63F;
+  --accent-foreground: #1A5C2A;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2EBE2;
+  --input: #E2EBE2;
+  --ring: #8DC63F;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* FROSCO custom colors */
+  --color-dark-green: var(--dark-green);
+  --color-mid-green: var(--mid-green);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-mint: var(--bg-mint);
+  --color-text: var(--text-color);
+  --color-muted-text: var(--muted-color);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mid-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-green);
+}
